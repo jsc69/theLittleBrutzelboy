@@ -21,14 +21,22 @@ Level-Systems und editiert die bestehenden Skripte:
 Die Prototyp-pcb-Szene (`project/scenes/pcb/**`) bleibt byte-identisch
 unverändert.
 
-**Wichtig:** Der Generator ist nur vom jungfräulichen Stand aus idempotent,
-da seine Edit-Funktionen die geladenen Dateien direkt mutieren. Vor jedem
-Lauf den Workspace zurücksetzen:
+**Wichtig:** Der Generator ist idempotent, aber nur vom Original-Stand
+(vor der Level-Generierung, hier `main` / Commit `6deade2`) aus lauffähig —
+seine Edit-Funktionen erwarten die unveränderten Ausgangsdateien und
+die geladenen Dateien werden direkt mutiert. Vor jedem Lauf den
+Projektstand auf den Basis-Commit zurücksetzen:
 
 ```sh
-git checkout -- . && git clean -fdq
+git checkout 6deade2 -- project assets
 python3 tools/gen_levels.py
+python3 tools/validate.py
+git diff HEAD          # leer = Ausgabe byte-identisch zum committeten Stand
+git reset              # Index aufräumen (Arbeitskopie bleibt)
 ```
+
+Der letzte Lauf hat bestätigt: Die Ausgabe ist byte-identisch zum
+committeten Stand dieses Branches.
 
 Benötigt: Python 3 + Pillow (`pip install pillow`).
 
