@@ -21,7 +21,7 @@
         "variable": "35",
         "value": {
           "type": "number",
-          "value": 200
+          "value": 384
         },
         "__collapse": true
       },
@@ -829,6 +829,286 @@
         "__label": "setPartData(39, 32257)"
       },
       "id": "a0fd94b4-83b4-4928-bbf4-ef3f677190bf"
+    },
+    {
+      "command": "EVENT_COMMENT",
+      "args": {
+        "text": "Neue Bauteile 40-55 (Platine 1-3)",
+        "__collapse": true
+      },
+      "id": "db8f2009-5cb8-527f-96e5-ff6745dac65b"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 40
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 31425
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "360651d2-2740-51f0-8b8e-4a9606491f29"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 41
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 31297
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "d19d02d5-98e5-528d-ad8a-af0fdd7b0eac"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 42
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 35777
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "c109d082-b998-5605-bb7f-2cd5eb775b2e"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 43
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 36417
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "9d6ac167-285c-5fb3-878e-050f51738fce"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 44
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 1419
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "6784048f-c13d-5f49-b28b-904e204c402f"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 45
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 1449
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "9eccfe9a-dc16-5230-a52c-87d362f19d7c"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 46
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 4363
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "d242e29b-e5d4-5165-bb61-30ae8730f731"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 47
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 2155
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "22628939-a235-5446-9253-aca22ff05180"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 48
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 3049
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "a0464c70-4a40-51bf-a123-dd799f7780c3"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 49
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 651
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "a632e50a-c215-54ce-b614-ad0af66ec4ef"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 50
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 971
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "caef13de-14c6-5d24-b025-9853e68efa5e"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 51
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 2153
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "60129675-31a6-538d-9f72-552c341ba19d"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 52
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 10325
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "373209c9-0534-5b95-b6bf-2df36c510913"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 53
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 8867
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "9e8adf5a-2539-5a21-ba6d-9259537a56fc"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 54
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 9635
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "b573cbe7-b863-5d00-b600-9556e30d6c14"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "381cdf31-c55a-4749-b368-60bd97e8a92d",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 55
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 3019
+        },
+        "__collapse": true,
+        "__label": "setPartData(39, 32257)"
+      },
+      "id": "ffe90371-b982-52e9-a8ad-562833748b03"
     }
   ]
 }

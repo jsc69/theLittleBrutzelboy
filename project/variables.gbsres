@@ -343,6 +343,31 @@
       "symbol": "var_temp"
     },
     {
+      "id": "76",
+      "name": "currentLevel",
+      "symbol": "var_currentlevel"
+    },
+    {
+      "id": "77",
+      "name": "padCount",
+      "symbol": "var_padcount"
+    },
+    {
+      "id": "78",
+      "name": "placeCount",
+      "symbol": "var_placecount"
+    },
+    {
+      "id": "80",
+      "name": "PlacePartArray",
+      "symbol": "var_placepartarray"
+    },
+    {
+      "id": "81",
+      "name": "PlacePadsArray",
+      "symbol": "var_placepadsarray"
+    },
+    {
       "id": "94361a6f-a1f8-48ac-9be2-3e7ffcb8a484__L0",
       "name": "Menu Choise",
       "symbol": "var_menu_choise"
@@ -501,6 +526,266 @@
       "id": "b8f3b01f-338c-4a51-9c7a-2321be4dceaf__L5",
       "name": "destroyed",
       "symbol": "var_destroyed"
+    },
+    {
+      "id": "33cd765c-140d-55c6-b741-d32d0e0321be__L0",
+      "name": "targetPosition",
+      "symbol": "var_targetposition_magicsmoke_pcb1"
+    },
+    {
+      "id": "e32b0c50-5da1-5087-9e55-2d7b55446793__L0",
+      "name": "index",
+      "symbol": "var_index_pcb1"
+    },
+    {
+      "id": "e32b0c50-5da1-5087-9e55-2d7b55446793__L2",
+      "name": "smallestDistance",
+      "symbol": "var_smallestdistance_pcb1"
+    },
+    {
+      "id": "e32b0c50-5da1-5087-9e55-2d7b55446793__L1",
+      "name": "distance",
+      "symbol": "var_distance_pcb1"
+    },
+    {
+      "id": "e32b0c50-5da1-5087-9e55-2d7b55446793__L3",
+      "name": "nearestPad",
+      "symbol": "var_nearestpad_pcb1"
+    },
+    {
+      "id": "e32b0c50-5da1-5087-9e55-2d7b55446793__L4",
+      "name": "targetPosition",
+      "symbol": "var_targetposition_0_pcb1"
+    },
+    {
+      "id": "e32b0c50-5da1-5087-9e55-2d7b55446793__L5",
+      "name": "destroyed",
+      "symbol": "var_destroyed_pcb1"
+    },
+    {
+      "id": "e1ba0bd5-715a-5982-899a-b916ae431b98__L0",
+      "name": "isCorrect",
+      "symbol": "var_iscorrect_pcb1"
+    },
+    {
+      "id": "e1ba0bd5-715a-5982-899a-b916ae431b98__L1",
+      "name": "loopIndex",
+      "symbol": "var_loopindex_pcb1"
+    },
+    {
+      "id": "e1ba0bd5-715a-5982-899a-b916ae431b98__L2",
+      "name": "isSoldered",
+      "symbol": "var_issoldered_pcb1"
+    },
+    {
+      "id": "e1ba0bd5-715a-5982-899a-b916ae431b98__L3",
+      "name": "partNo",
+      "symbol": "var_partno_0_pcb1"
+    },
+    {
+      "id": "0d2f609a-448a-5567-bbe5-b0b6daca4b1c__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb1_p0"
+    },
+    {
+      "id": "57dcdbdc-45da-543c-b3e7-d82810bb5742__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb1_p1"
+    },
+    {
+      "id": "40b4bdf1-d4de-5e3a-9861-3c7f208fc1cf__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb1_p2"
+    },
+    {
+      "id": "16610357-17eb-57e8-884e-8db3416d89f6__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb1_p3"
+    },
+    {
+      "id": "82a50f10-fba0-5058-9143-70327793a9c4__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb1_p4"
+    },
+    {
+      "id": "9db023a5-d643-5b7f-99a5-9040a8af412a__L0",
+      "name": "targetPosition",
+      "symbol": "var_targetposition_magicsmoke_pcb2"
+    },
+    {
+      "id": "7ec0b315-896f-5b4c-b4f7-fc724735a61e__L0",
+      "name": "index",
+      "symbol": "var_index_pcb2"
+    },
+    {
+      "id": "7ec0b315-896f-5b4c-b4f7-fc724735a61e__L2",
+      "name": "smallestDistance",
+      "symbol": "var_smallestdistance_pcb2"
+    },
+    {
+      "id": "7ec0b315-896f-5b4c-b4f7-fc724735a61e__L1",
+      "name": "distance",
+      "symbol": "var_distance_pcb2"
+    },
+    {
+      "id": "7ec0b315-896f-5b4c-b4f7-fc724735a61e__L3",
+      "name": "nearestPad",
+      "symbol": "var_nearestpad_pcb2"
+    },
+    {
+      "id": "7ec0b315-896f-5b4c-b4f7-fc724735a61e__L4",
+      "name": "targetPosition",
+      "symbol": "var_targetposition_0_pcb2"
+    },
+    {
+      "id": "7ec0b315-896f-5b4c-b4f7-fc724735a61e__L5",
+      "name": "destroyed",
+      "symbol": "var_destroyed_pcb2"
+    },
+    {
+      "id": "08fe4b64-7cc1-58fc-9246-34cb625390f2__L0",
+      "name": "isCorrect",
+      "symbol": "var_iscorrect_pcb2"
+    },
+    {
+      "id": "08fe4b64-7cc1-58fc-9246-34cb625390f2__L1",
+      "name": "loopIndex",
+      "symbol": "var_loopindex_pcb2"
+    },
+    {
+      "id": "08fe4b64-7cc1-58fc-9246-34cb625390f2__L2",
+      "name": "isSoldered",
+      "symbol": "var_issoldered_pcb2"
+    },
+    {
+      "id": "08fe4b64-7cc1-58fc-9246-34cb625390f2__L3",
+      "name": "partNo",
+      "symbol": "var_partno_0_pcb2"
+    },
+    {
+      "id": "0693595f-edbb-5e68-8322-6cac164168d6__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb2_p0"
+    },
+    {
+      "id": "f6e80b0a-0418-5279-8742-784d68ff541c__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb2_p1"
+    },
+    {
+      "id": "f9cc0c24-7155-55e8-8731-e378b0f81983__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb2_p2"
+    },
+    {
+      "id": "f8652de6-21db-52c4-b9e7-19dc315f1871__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb2_p3"
+    },
+    {
+      "id": "4c5c8756-2b1f-52c0-9719-8ec24d6d6d84__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb2_p4"
+    },
+    {
+      "id": "50e20e3f-c944-504c-8c49-6d406a3c5891__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb2_p5"
+    },
+    {
+      "id": "95f146cd-a3c7-5b9b-b158-b57ae5c0e18e__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb2_p6"
+    },
+    {
+      "id": "0f181872-30ef-561d-a311-7e01f512f285__L0",
+      "name": "targetPosition",
+      "symbol": "var_targetposition_magicsmoke_pcb3"
+    },
+    {
+      "id": "6c3945ce-7185-5fbd-82e7-37a8de5e2d55__L0",
+      "name": "index",
+      "symbol": "var_index_pcb3"
+    },
+    {
+      "id": "6c3945ce-7185-5fbd-82e7-37a8de5e2d55__L2",
+      "name": "smallestDistance",
+      "symbol": "var_smallestdistance_pcb3"
+    },
+    {
+      "id": "6c3945ce-7185-5fbd-82e7-37a8de5e2d55__L1",
+      "name": "distance",
+      "symbol": "var_distance_pcb3"
+    },
+    {
+      "id": "6c3945ce-7185-5fbd-82e7-37a8de5e2d55__L3",
+      "name": "nearestPad",
+      "symbol": "var_nearestpad_pcb3"
+    },
+    {
+      "id": "6c3945ce-7185-5fbd-82e7-37a8de5e2d55__L4",
+      "name": "targetPosition",
+      "symbol": "var_targetposition_0_pcb3"
+    },
+    {
+      "id": "6c3945ce-7185-5fbd-82e7-37a8de5e2d55__L5",
+      "name": "destroyed",
+      "symbol": "var_destroyed_pcb3"
+    },
+    {
+      "id": "ba804d87-a130-52fd-8be7-33a6917f31df__L0",
+      "name": "isCorrect",
+      "symbol": "var_iscorrect_pcb3"
+    },
+    {
+      "id": "ba804d87-a130-52fd-8be7-33a6917f31df__L1",
+      "name": "loopIndex",
+      "symbol": "var_loopindex_pcb3"
+    },
+    {
+      "id": "ba804d87-a130-52fd-8be7-33a6917f31df__L2",
+      "name": "isSoldered",
+      "symbol": "var_issoldered_pcb3"
+    },
+    {
+      "id": "ba804d87-a130-52fd-8be7-33a6917f31df__L3",
+      "name": "partNo",
+      "symbol": "var_partno_0_pcb3"
+    },
+    {
+      "id": "323f73de-8156-57ea-b44f-c77e3743e3a8__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb3_p0"
+    },
+    {
+      "id": "87214cee-1548-5666-a271-a6681824af69__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb3_p1"
+    },
+    {
+      "id": "289c03c0-03f0-56fb-bbf5-2b1f667fea02__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb3_p2"
+    },
+    {
+      "id": "43c0219b-f931-5923-8cb1-2c55dd247b50__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb3_p3"
+    },
+    {
+      "id": "e6145271-b002-5d5c-8793-a29efe104f62__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb3_p4"
+    },
+    {
+      "id": "8d131926-132a-55b1-9496-633e87f4c618__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb3_p5"
+    },
+    {
+      "id": "e7bcc65c-5d9b-5571-9917-3462b274f75a__L0",
+      "name": "isPlacing",
+      "symbol": "var_isplacing_pcb3_p6"
     }
   ],
   "constants": []

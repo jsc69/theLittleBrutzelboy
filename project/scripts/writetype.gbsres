@@ -331,7 +331,7 @@
       "command": "EVENT_SWITCH",
       "args": {
         "variable": "31",
-        "choices": 5,
+        "choices": 6,
         "__collapseCase0": false,
         "value0": {
           "type": "number",
@@ -360,7 +360,7 @@
         "__collapseCase5": false,
         "value5": {
           "type": "number",
-          "value": 6
+          "value": 4
         },
         "__collapseCase6": false,
         "value6": {
@@ -806,7 +806,84 @@
             "id": "8c4ae982-8dbb-4688-b27a-e1fc4f7a2da3"
           }
         ],
-        "true5": [],
+        "true5": [
+          {
+            "command": "EVENT_REPLACE_TILE_XY",
+            "args": {
+              "x": {
+                "type": "variable",
+                "value": "10"
+              },
+              "y": {
+                "type": "variable",
+                "value": "11"
+              },
+              "tilesetId": "d462cf10-dc1d-417b-83a8-732aec93ae19",
+              "tileIndex": {
+                "type": "number",
+                "value": 26
+              },
+              "__collapse": true
+            },
+            "id": "92ae568e-6395-52be-890b-99217747be13"
+          },
+          {
+            "command": "EVENT_INC_VALUE",
+            "args": {
+              "variable": "10",
+              "__collapse": true
+            },
+            "id": "b3c8a151-2915-549d-98a9-c9d0bac729ef"
+          },
+          {
+            "command": "EVENT_REPLACE_TILE_XY",
+            "args": {
+              "x": {
+                "type": "variable",
+                "value": "10"
+              },
+              "y": {
+                "type": "variable",
+                "value": "11"
+              },
+              "tilesetId": "d462cf10-dc1d-417b-83a8-732aec93ae19",
+              "tileIndex": {
+                "type": "number",
+                "value": 79
+              },
+              "__collapse": true
+            },
+            "id": "fd30944b-8249-59c7-b619-4a1d2aa63b58"
+          },
+          {
+            "command": "EVENT_INC_VALUE",
+            "args": {
+              "variable": "10",
+              "__collapse": true
+            },
+            "id": "63818687-7fce-5ccd-a807-58584f4b70ba"
+          },
+          {
+            "command": "EVENT_REPLACE_TILE_XY",
+            "args": {
+              "x": {
+                "type": "variable",
+                "value": "10"
+              },
+              "y": {
+                "type": "variable",
+                "value": "11"
+              },
+              "tilesetId": "d462cf10-dc1d-417b-83a8-732aec93ae19",
+              "tileIndex": {
+                "type": "number",
+                "value": 79
+              },
+              "__collapse": true
+            },
+            "id": "116bb52e-e11e-54cf-b59e-090ca7072725"
+          }
+        ],
         "true6": [],
         "true7": [],
         "true8": [],

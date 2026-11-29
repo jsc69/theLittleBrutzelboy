@@ -1,0 +1,319 @@
+{
+  "_resourceType": "script",
+  "id": "b4e03244-341c-5e57-aa66-fded76adae50",
+  "name": "removePartL",
+  "symbol": "script_44",
+  "description": "Entfernt das Teil von Platz <placeNumber>\nin den Leveln 1-3.",
+  "variables": {
+    "V0": {
+      "id": "V0",
+      "name": "placeNumber",
+      "passByReference": true
+    }
+  },
+  "actors": {},
+  "script": [
+    {
+      "command": "EVENT_COMMENT",
+      "args": {
+        "text": "Entfernt das Teil von Platz <placeNumber>\n(Level 1-3): Pads freigeben, Footprint/PlacePart\nauf 63 (leer), Silhouette neu zeichnen",
+        "__collapse": true
+      },
+      "id": "9439652d-6453-5493-9bc9-431bfb61e9d3"
+    },
+    {
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "30",
+        "value": {
+          "type": "variable",
+          "value": "V0"
+        },
+        "__collapse": true
+      },
+      "id": "c8435f6a-65c4-5834-aaf6-8eef221431b8"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "5655f040-9889-4d01-9dd3-8216a449e7a5",
+        "$variable[V0]$": {
+          "type": "variable",
+          "value": "V0"
+        },
+        "__collapse": true
+      },
+      "id": "bf90c2a3-49d6-53ab-8999-dc9d8de7ee58"
+    },
+    {
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "91",
+        "value": {
+          "type": "expression",
+          "value": "($27$ >> 8) & 63"
+        },
+        "__collapse": true
+      },
+      "id": "57d1e56b-3854-5653-aa00-7a9742e923e1"
+    },
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "ne",
+          "valueA": {
+            "type": "variable",
+            "value": "91"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 63
+          }
+        },
+        "__collapseElse": true,
+        "__collapse": false
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_LOOP_FOR",
+            "args": {
+              "variable": "29",
+              "from": {
+                "type": "number",
+                "value": 0
+              },
+              "comparison": "<=",
+              "to": {
+                "type": "number",
+                "value": 1
+              },
+              "operation": "+=",
+              "value": {
+                "type": "number",
+                "value": 1
+              },
+              "__collapse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "37",
+                    "value": {
+                      "type": "expression",
+                      "value": "$30$*2+$29$"
+                    },
+                    "__collapse": true
+                  },
+                  "id": "1af48aa3-500f-583f-a44b-1b2edc426ce2"
+                },
+                {
+                  "command": "EVENT_GBVM_SCRIPT",
+                  "args": {
+                    "script": "VM_RPN\n.R_REF VAR_PLACEPADSARRAY\n.R_REF VAR_ARRAYINDEX\n.R_OPERATOR .ADD\n.R_STOP\nVM_GET_INDIRECT VAR_ARRAYVALUE, .ARG0\nVM_POP 1",
+                    "references": [
+                      {
+                        "type": "variable",
+                        "id": "81"
+                      },
+                      {
+                        "type": "variable",
+                        "id": "37"
+                      },
+                      {
+                        "type": "variable",
+                        "id": "38"
+                      }
+                    ],
+                    "__collapse": true
+                  },
+                  "id": "9b322e89-1d4d-52f5-929b-c4bd5e4dc5ed"
+                },
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "44",
+                    "value": {
+                      "type": "variable",
+                      "value": "38"
+                    },
+                    "__collapse": true
+                  },
+                  "id": "73d0ddb3-36f7-5e45-b432-be272015d2bd"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "ne",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "38"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 255
+                      }
+                    },
+                    "__collapseElse": true,
+                    "__collapse": false
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_CALL_CUSTOM_EVENT",
+                        "args": {
+                          "customEventId": "9712d004-63c9-4227-acd1-8f8f5c3d10a2",
+                          "$variable[V0]$": {
+                            "type": "variable",
+                            "value": "44"
+                          },
+                          "__collapse": true
+                        },
+                        "id": "fe6b6a4f-1b6a-5a7c-99d1-452d3044dcdc"
+                      },
+                      {
+                        "command": "EVENT_CLEAR_FLAGS",
+                        "args": {
+                          "variable": "9",
+                          "__collapse": true,
+                          "flag1": false,
+                          "flag2": false,
+                          "flag3": false,
+                          "flag4": false,
+                          "flag5": false,
+                          "flag6": false,
+                          "flag7": false,
+                          "flag8": false,
+                          "flag9": false,
+                          "flag10": false,
+                          "flag11": false,
+                          "flag12": false,
+                          "flag13": true,
+                          "flag14": false,
+                          "flag15": false,
+                          "flag16": false
+                        },
+                        "id": "2f14f7da-9edc-5aae-9399-379c44a92702"
+                      },
+                      {
+                        "command": "EVENT_CALL_CUSTOM_EVENT",
+                        "args": {
+                          "customEventId": "c6ade8df-3948-45ef-82e1-d32eda1e2b1a",
+                          "$variable[V0]$": {
+                            "type": "variable",
+                            "value": "44"
+                          },
+                          "$variable[V1]$": {
+                            "type": "variable",
+                            "value": "9"
+                          },
+                          "__collapse": true
+                        },
+                        "id": "4911ae7d-1046-5196-a18c-5787940c090e"
+                      },
+                      {
+                        "command": "EVENT_CALL_CUSTOM_EVENT",
+                        "args": {
+                          "customEventId": "62b341f9-d9b8-435d-848f-533fb1e654e3",
+                          "$variable[V0]$": {
+                            "type": "variable",
+                            "value": "9"
+                          },
+                          "__collapse": true
+                        },
+                        "id": "40da6cca-754b-5572-ae47-7b440b62f23b"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "a192a311-6dbf-50b6-b026-23ad8f37e726"
+                }
+              ]
+            },
+            "id": "a8aaef3b-64bd-5fd3-9087-c69b0b422596"
+          }
+        ],
+        "false": []
+      },
+      "id": "0ecaf30d-aba6-5b25-a5a6-0ee93cc1d5c5"
+    },
+    {
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "37",
+        "value": {
+          "type": "variable",
+          "value": "V0"
+        },
+        "__collapse": true
+      },
+      "id": "d837e986-a097-540a-a364-a6c587cb78d7"
+    },
+    {
+      "command": "EVENT_SET_VALUE",
+      "args": {
+        "variable": "38",
+        "value": {
+          "type": "number",
+          "value": 63
+        },
+        "__collapse": true
+      },
+      "id": "0f0859ae-6a96-565b-9ac9-efb60caa8ed2"
+    },
+    {
+      "command": "EVENT_GBVM_SCRIPT",
+      "args": {
+        "script": "VM_RPN\n.R_REF VAR_PLACEPARTARRAY\n.R_REF VAR_ARRAYINDEX\n.R_OPERATOR .ADD\n.R_STOP\nVM_SET_INDIRECT .ARG0, VAR_ARRAYVALUE\nVM_POP 1",
+        "references": [
+          {
+            "type": "variable",
+            "id": "80"
+          },
+          {
+            "type": "variable",
+            "id": "37"
+          },
+          {
+            "type": "variable",
+            "id": "38"
+          }
+        ],
+        "__collapse": true
+      },
+      "id": "c46981cd-f050-5f70-b5fa-a115132c89f9"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "459b5591-751c-465d-a24c-7fb86e295f98",
+        "$variable[V0]$": {
+          "type": "variable",
+          "value": "V0"
+        },
+        "$variable[V1]$": {
+          "type": "number",
+          "value": 63
+        },
+        "__collapse": true
+      },
+      "id": "82f82519-8153-5e62-878e-351e52c48387"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "c031e88e-bdd9-5d77-a3a2-369289341435",
+        "$variable[V0]$": {
+          "type": "variable",
+          "value": "V0"
+        },
+        "__collapse": true
+      },
+      "id": "361a7c0b-388e-5ca6-a0a1-87873e684cc7"
+    }
+  ]
+}

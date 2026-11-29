@@ -113,8 +113,8 @@
         },
         "comparison": "<=",
         "to": {
-          "type": "number",
-          "value": 19
+          "type": "expression",
+          "value": "$77$-1"
         },
         "operation": "+=",
         "value": {
@@ -157,16 +157,31 @@
             "children": {
               "true": [
                 {
-                  "command": "EVENT_SET_VALUE",
+                  "command": "EVENT_IF_FLAGS_COMPARE",
                   "args": {
-                    "variable": "33",
-                    "value": {
-                      "type": "variable",
-                      "value": "37"
-                    },
+                    "variable": "9",
+                    "flag": 14,
+                    "__collapseElse": false,
                     "__collapse": false
                   },
-                  "id": "c0a5f3ec-e895-4aaa-952a-53a546454e76"
+                  "children": {
+                    "true": [],
+                    "false": [
+                      {
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "33",
+                          "value": {
+                            "type": "variable",
+                            "value": "37"
+                          },
+                          "__collapse": false
+                        },
+                        "id": "c0a5f3ec-e895-4aaa-952a-53a546454e76"
+                      }
+                    ]
+                  },
+                  "id": "8b402640-2ef1-5632-87fb-7305c220f940"
                 }
               ],
               "false": []
