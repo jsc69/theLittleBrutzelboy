@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "bff6be93-e330-5e16-a53c-2dd63384417e",
+  "name": "pcb3",
+  "symbol": "bg_pcb3",
+  "tileColors": "00400+",
+  "filename": "pcb3.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

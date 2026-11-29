@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "46e6eb75-a62a-5490-89de-cc086c1bdb38",
+  "name": "pcb1",
+  "symbol": "bg_pcb1",
+  "tileColors": "00400+",
+  "filename": "pcb1.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}
