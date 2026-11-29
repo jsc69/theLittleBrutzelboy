@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "594085bb-d19f-5d9f-8ad7-f02d23a2fd4c",
+  "name": "levelselect",
+  "symbol": "bg_levelselect",
+  "tileColors": "",
+  "filename": "levelselect.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

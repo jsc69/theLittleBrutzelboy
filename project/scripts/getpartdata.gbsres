@@ -20,28 +20,98 @@
           "type": "eq",
           "valueA": {
             "type": "variable",
-            "value": "V0"
+            "value": "76"
           },
           "valueB": {
             "type": "number",
-            "value": 48
+            "value": 0
           }
         },
-        "__collapseElse": false
+        "__collapseElse": false,
+        "__collapse": false
       },
       "children": {
         "true": [
           {
-            "command": "EVENT_SET_VALUE",
+            "command": "EVENT_IF",
             "args": {
-              "variable": "28",
-              "value": {
-                "type": "number",
-                "value": 0
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "V0"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 48
+                }
               },
-              "__collapse": true
+              "__collapseElse": false
             },
-            "id": "f17c24f3-bf75-469b-bf21-0e1a363dfb8b"
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "28",
+                    "value": {
+                      "type": "number",
+                      "value": 0
+                    },
+                    "__collapse": true
+                  },
+                  "id": "40631896-c5e7-517e-9d44-0d20b9473ecf"
+                }
+              ],
+              "false": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "37",
+                    "value": {
+                      "type": "variable",
+                      "value": "V0"
+                    },
+                    "__collapse": true
+                  },
+                  "id": "d0da1478-7fbe-55f2-9a80-403570c04a3d"
+                },
+                {
+                  "command": "EVENT_GBVM_SCRIPT",
+                  "args": {
+                    "script": "VM_RPN\n.R_REF VAR_PARTDATAARRAY\n.R_REF VAR_ARRAYINDEX\n.R_OPERATOR .ADD\n.R_STOP\nVM_GET_INDIRECT VAR_ARRAYVALUE, .ARG0\nVM_POP 1",
+                    "references": [
+                      {
+                        "type": "variable",
+                        "id": "35"
+                      },
+                      {
+                        "type": "variable",
+                        "id": "37"
+                      },
+                      {
+                        "type": "variable",
+                        "id": "38"
+                      }
+                    ]
+                  },
+                  "id": "4e1603cd-df2f-5c34-8bbf-3afea39236fd"
+                },
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "28",
+                    "value": {
+                      "type": "variable",
+                      "value": "38"
+                    },
+                    "__collapse": true
+                  },
+                  "id": "1389cbe3-3d91-5150-882a-746a853296ca"
+                }
+              ]
+            },
+            "id": "739ade7d-5833-5223-b03c-723b4d30bafd"
           }
         ],
         "false": [
@@ -55,7 +125,7 @@
               },
               "__collapse": true
             },
-            "id": "64474516-0002-45a4-a02e-04191f54d908"
+            "id": "212e3145-63e1-59da-a378-eaefb39da50d"
           },
           {
             "command": "EVENT_GBVM_SCRIPT",
@@ -76,7 +146,7 @@
                 }
               ]
             },
-            "id": "00ee3c73-d4e0-411e-99bf-65c13dead460"
+            "id": "fc14b6b6-e71a-513d-8209-2b7807c039d1"
           },
           {
             "command": "EVENT_SET_VALUE",
@@ -88,11 +158,11 @@
               },
               "__collapse": true
             },
-            "id": "416accba-54b8-44c4-bacd-01802fa7f3e5"
+            "id": "dff5d852-d705-50a2-be88-234c0244d1c9"
           }
         ]
       },
-      "id": "318cfe86-b54d-4474-8655-176a5b660a1a"
+      "id": "cebeb603-276c-5298-9c7f-071ce6ca3ab3"
     }
   ]
 }

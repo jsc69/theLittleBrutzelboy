@@ -1,0 +1,103 @@
+{
+  "_resourceType": "actor",
+  "id": "33cd765c-140d-55c6-b741-d32d0e0321be",
+  "_index": 2,
+  "symbol": "actor_32",
+  "prefabId": "",
+  "name": "Magic Smoke",
+  "coordinateType": "tiles",
+  "x": 17,
+  "y": 1,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "1d9cebc1-fc64-4f41-8602-af3b0b035d43",
+  "paletteId": "",
+  "direction": "left",
+  "moveSpeed": 0.25,
+  "animSpeed": 7,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "1",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [],
+  "startScript": [],
+  "updateScript": [
+    {
+      "command": "EVENT_IF_FLAGS_COMPARE",
+      "args": {
+        "variable": "34",
+        "flag": 0,
+        "__collapseElse": true,
+        "__disableElse": true,
+        "__collapse": false
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_IF_FLAGS_COMPARE",
+            "args": {
+              "variable": "34",
+              "flag": 2,
+              "__collapseElse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_ACTOR_MOVE_TO",
+                  "args": {
+                    "actorId": "$self$",
+                    "x": {
+                      "type": "property",
+                      "target": "5c2024bb-5258-5864-a564-df0adba9ebb9",
+                      "property": "xpos"
+                    },
+                    "y": {
+                      "type": "property",
+                      "target": "5c2024bb-5258-5864-a564-df0adba9ebb9",
+                      "property": "ypos"
+                    },
+                    "moveType": "horizontal",
+                    "useCollisions": false,
+                    "__collapse": true,
+                    "collideWith": []
+                  },
+                  "id": "10c763c1-fcfa-5258-bc5e-ec4f8806501c"
+                }
+              ],
+              "false": [
+                {
+                  "command": "EVENT_ACTOR_MOVE_TO",
+                  "args": {
+                    "actorId": "$self$",
+                    "x": {
+                      "type": "property",
+                      "target": "player",
+                      "property": "xpos"
+                    },
+                    "y": {
+                      "type": "property",
+                      "target": "player",
+                      "property": "ypos"
+                    },
+                    "moveType": "vertical",
+                    "useCollisions": false,
+                    "__collapse": true,
+                    "collideWith": []
+                  },
+                  "id": "c6dbb112-df67-5e59-a9f2-7ba82291cae9"
+                }
+              ]
+            },
+            "id": "af3004e9-4a05-5246-8f33-629b5db66e22"
+          }
+        ],
+        "false": []
+      },
+      "id": "ce643234-2298-5d4c-93ba-403e7da8502a"
+    }
+  ],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

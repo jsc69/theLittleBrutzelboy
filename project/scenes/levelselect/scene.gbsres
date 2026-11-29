@@ -1,0 +1,30 @@
+{
+  "_resourceType": "scene",
+  "id": "2904c133-8536-5af4-82e9-56ae2d08d4c7",
+  "_index": 6,
+  "type": "TOPDOWN",
+  "name": "levelselect",
+  "symbol": "scene_7",
+  "x": 272,
+  "y": 40,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "594085bb-d19f-5d9f-8ad7-f02d23a2fd4c",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [
+    "default-bg-2",
+    ""
+  ],
+  "spritePaletteIds": [
+    "default-bg-2"
+  ],
+  "autoFadeSpeed": 1,
+  "autoFadeEventCollapse": true,
+  "playerSpriteSheetId": "1fa70697-e172-499a-9327-189df1d9af0e",
+  "script": [],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "003e+0f10+0011a!"
+}

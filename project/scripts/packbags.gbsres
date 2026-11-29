@@ -13,7 +13,7 @@
         "variable": "36",
         "value": {
           "type": "number",
-          "value": 280
+          "value": 448
         },
         "__collapse": false
       },
@@ -30,7 +30,7 @@
         "comparison": "<=",
         "to": {
           "type": "number",
-          "value": 39
+          "value": 55
         },
         "operation": "+=",
         "value": {
@@ -80,7 +80,7 @@
         "comparison": "<=",
         "to": {
           "type": "number",
-          "value": 39
+          "value": 55
         },
         "operation": "+=",
         "value": {

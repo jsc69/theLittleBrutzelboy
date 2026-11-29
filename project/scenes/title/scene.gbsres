@@ -333,7 +333,7 @@
                 {
                   "command": "EVENT_SWITCH_SCENE",
                   "args": {
-                    "sceneId": "b8f3b01f-338c-4a51-9c7a-2321be4dceaf",
+                    "sceneId": "2904c133-8536-5af4-82e9-56ae2d08d4c7",
                     "x": {
                       "type": "number",
                       "value": 3
@@ -375,7 +375,7 @@
                 {
                   "command": "EVENT_SWITCH_SCENE",
                   "args": {
-                    "sceneId": "b8f3b01f-338c-4a51-9c7a-2321be4dceaf",
+                    "sceneId": "2904c133-8536-5af4-82e9-56ae2d08d4c7",
                     "x": {
                       "type": "number",
                       "value": 3

@@ -1,0 +1,47 @@
+{
+  "_resourceType": "actor",
+  "id": "e0f92d5a-2422-54b2-9779-215b32a38cc6",
+  "_index": 4,
+  "symbol": "actor_44",
+  "prefabId": "",
+  "name": "Target",
+  "coordinateType": "tiles",
+  "x": 15,
+  "y": 1,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "12b237db-3422-42b5-9080-7beb5f60abda",
+  "paletteId": "",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [],
+  "startScript": [
+    {
+      "command": "EVENT_ACTOR_HIDE",
+      "args": {
+        "actorId": "$self$",
+        "__comment": false,
+        "__collapse": true
+      },
+      "id": "1d5fc733-831a-50f7-b31e-3d93a9ad9e35"
+    },
+    {
+      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "args": {
+        "actorId": "$self$",
+        "__collapse": true
+      },
+      "id": "e3d61a7a-b383-5249-b4ca-88b36b31099e"
+    }
+  ],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

@@ -16,50 +16,39 @@
     {
       "command": "EVENT_IF",
       "args": {
-        "variable": "1",
-        "operator": "<",
-        "comparator": 255,
-        "__collapseElse": false,
-        "__collapse": false,
         "condition": {
-          "type": "lt",
+          "type": "eq",
           "valueA": {
             "type": "variable",
-            "value": "1"
+            "value": "76"
           },
           "valueB": {
             "type": "number",
-            "value": 255
+            "value": 0
           }
         },
-        "__disableElse": true
+        "__collapseElse": false,
+        "__collapse": false
       },
       "children": {
         "true": [
           {
-            "command": "EVENT_CHOICE",
-            "args": {
-              "variable": "91",
-              "trueText": "Nicht hier",
-              "falseText": "Teil plazieren",
-              "__collapse": false
-            },
-            "id": "64679122-878b-4510-bcfa-ddd7bfc7dadd"
-          },
-          {
             "command": "EVENT_IF",
             "args": {
-              "variable": "L0",
+              "variable": "1",
+              "operator": "<",
+              "comparator": 255,
               "__collapseElse": false,
               "__collapse": false,
               "condition": {
-                "type": "eq",
+                "type": "lt",
                 "valueA": {
                   "type": "variable",
-                  "value": "91"
+                  "value": "1"
                 },
                 "valueB": {
-                  "type": "false"
+                  "type": "number",
+                  "value": 255
                 }
               },
               "__disableElse": true
@@ -67,29 +56,143 @@
             "children": {
               "true": [
                 {
-                  "command": "EVENT_CALL_CUSTOM_EVENT",
+                  "command": "EVENT_CHOICE",
                   "args": {
-                    "customEventId": "65611ea1-436b-4a76-8bc3-27f23b8081e9",
-                    "$variable[V0]$": {
-                      "type": "variable",
-                      "value": "V0"
-                    },
-                    "$variable[V1]$": {
-                      "type": "variable",
-                      "value": "1"
-                    }
+                    "variable": "91",
+                    "trueText": "Nicht hier",
+                    "falseText": "Teil plazieren",
+                    "__collapse": false
                   },
-                  "id": "90da32a5-97eb-49ae-acfb-958368d1fb0e"
+                  "id": "64fb25e6-9c8b-5604-bd48-e4f57a725fe0"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "variable": "L0",
+                    "__collapseElse": false,
+                    "__collapse": false,
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "91"
+                      },
+                      "valueB": {
+                        "type": "false"
+                      }
+                    },
+                    "__disableElse": true
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_CALL_CUSTOM_EVENT",
+                        "args": {
+                          "customEventId": "65611ea1-436b-4a76-8bc3-27f23b8081e9",
+                          "$variable[V0]$": {
+                            "type": "variable",
+                            "value": "V0"
+                          },
+                          "$variable[V1]$": {
+                            "type": "variable",
+                            "value": "1"
+                          }
+                        },
+                        "id": "4cbfcc87-5267-5d42-96e8-39e50060e72d"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "a3db5f98-87f0-532c-89bb-1d11ae737fec"
                 }
               ],
               "false": []
             },
-            "id": "bffc69be-2066-4241-915d-565a7b2c5989"
+            "id": "d67f55db-8f29-5cc5-a0c1-6a8c8c3b671f"
           }
         ],
-        "false": []
+        "false": [
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "variable": "1",
+              "operator": "<",
+              "comparator": 255,
+              "__collapseElse": false,
+              "__collapse": false,
+              "condition": {
+                "type": "lt",
+                "valueA": {
+                  "type": "variable",
+                  "value": "1"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 255
+                }
+              },
+              "__disableElse": true
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_CHOICE",
+                  "args": {
+                    "variable": "91",
+                    "trueText": "Nicht hier",
+                    "falseText": "Teil plazieren",
+                    "__collapse": false
+                  },
+                  "id": "1cddaf72-d1a4-581e-a16a-668e4dbd55a1"
+                },
+                {
+                  "command": "EVENT_IF",
+                  "args": {
+                    "variable": "L0",
+                    "__collapseElse": false,
+                    "__collapse": false,
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "91"
+                      },
+                      "valueB": {
+                        "type": "false"
+                      }
+                    },
+                    "__disableElse": true
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_CALL_CUSTOM_EVENT",
+                        "args": {
+                          "customEventId": "fe547dc0-3135-5cfe-9786-ef0eff3185ec",
+                          "$variable[V0]$": {
+                            "type": "variable",
+                            "value": "V0"
+                          },
+                          "$variable[V1]$": {
+                            "type": "variable",
+                            "value": "1"
+                          }
+                        },
+                        "id": "5a4b1a1b-e6e6-5c98-8d92-44c3dcabc7c9"
+                      }
+                    ],
+                    "false": []
+                  },
+                  "id": "5975494d-e522-5b67-adb0-092d7b03200c"
+                }
+              ],
+              "false": []
+            },
+            "id": "6ea5f3ab-3315-56cb-bb7d-8626a1d018b2"
+          }
+        ]
       },
-      "id": "51292326-ea9c-4cd9-ad31-61c0b4693a41"
+      "id": "6b9a624a-86a9-5dfa-8038-c2b24c2c5ecc"
     }
   ]
 }
