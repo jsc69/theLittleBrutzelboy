@@ -12,18 +12,31 @@ logo
 title
   - Titelbildschirm
   - Actors: little_top, little_bottom (Titelanimation)
+  - Start: Wechsel zur levelselect-Szene (3,1, down)
+
+levelselect
+  - Level-Auswahl: Korridor mit Eintrittsfeldern für Platine 1-3
+  - Trigger (y=4/7/10): currentLevel = 1/2/3 -> resetValues -> Wechsel zu
+    pcb1/pcb2/pcb3 (Spawn 3,1, down)
+  - Trigger (y=13/16): zurück zum Titelbildschirm
+  - Geometrie bewusst abweichend: Wandzeile y=3 + Korridor x=0..1, damit
+    das Eintrittsfeld von Platine 1 nicht sofort beim Spawn auslöst
 
 bom
   - Bill of Materials / Bauteileliste
   - Keine Actors, keine Trigger
 
 storage
-  - Lagerregal mit 10 Boxen (box1–box10)
+  - Lagerregal mit 14 Boxen (box1–box14, 11–14 für die neuen Bauteile 40–55)
+  - ON INIT: SWITCH currentLevel über BOX_SETS — je Level werden nur die
+    passenden Boxen aktiviert (Prototyp: 1–10, L1: 10–12+14, L2: 10–14,
+    L3: 10, 11, 13, 14)
   - Jede Box ist ein Actor; bei Interaktion:
-      1. selectedBox = Boxnummer (0–9)
+      1. selectedBox = Boxnummer (0–9, Boxen 11–14: var2 = 10..13)
       2. SCENE_PUSH_STATE (Rückkehr möglich)
       3. Wechsel zur box-Szene
-  - Trigger (oben): Wechsel zur pcb-Szene
+  - Trigger (oben, x=22): SWITCH currentLevel -> Wechsel zur
+    pcb/pcb1/pcb2/pcb3-Szene (Spawn 6,15, up)
 
 box  (id: 297c5a5e...)
   - Zeigt Inhalt einer Box (4 Bag-Slots)
@@ -38,13 +51,29 @@ box  (id: 297c5a5e...)
       A: pickupPart -> zurück zur storage-Szene (mit Bauteil in der Hand)
       B: zurück ohne aufzunehmen
 
-pcb
+pcb (Prototyp, currentLevel = 0)
   - Hauptspielszene: Platine bestücken und löten
   - Actors: Flash, Led, Magic Smoke, standingPlayer, Target
   - Trigger pro Bauteilplatz: Trigger_R3, _C1, _R1, _R2, _D1, _C2, _U1
       -> jeweils: playerOnPlace(placeNumber)
   - Init: zeichnet vorhandene Bauteile und Pads, startet GameLoop
   - Trigger (Reset): ruft resetValues, wechselt zurück zu logo
+  - Byte-identisch zum ursprünglichen Stand gelassen
+
+pcb1 / pcb2 / pcb3 (neu, currentLevel = 1/2/3)
+  - Gleicher Aufbau wie pcb, generiert aus den TMX-Levelkarten
+  - Actors: Klone von Flash, Led, Magic Smoke, standingPlayer, Target
+  - Trigger_p0..pN pro Bauteilplatz -> playerOnPlace(placeNumber)
+      (playerOnPlace verzweigt intern auf placePartL)
+  - Trigger unten: Stückliste (BOM-Text je Level), Wechsel zur storage-Szene,
+    Lötmodus-Betreten, TEST-Trigger (trigger_4, x=16,y=16):
+      1. prüft, ob alle Pads gelötet sind (Flag 14), sonst Abbruch
+      2. vergleicht je Platz den Footprint (n-Anteil) mit dem erwarteten
+         Bauteil (SWITCH über L1, IF ne(L3, expected))
+      3. LOST -> Magic Smoke + GAME OVER -> title,
+         WIN -> "approved by theBrutzler" -> title
+  - Trigger (Reset, x=18,y=1 leerer Rand): zurück zu logo
+  - ON INIT: initLevel zeichnet Pads/Bauteile, Marker 63 = nicht platziert
 
 
 Custom Events
@@ -53,8 +82,21 @@ Custom Events
 --- Initialisierung ---
 
 resetValues
-  Ruft auf: initParts, initPads, initBackgroundTiles, packBags
+  Ruft auf: initLevel, initBackgroundTiles, packBags
   Setzt alle Spielzustandsdaten zurück
+
+initLevel (neu)
+  Setzt die Array-Basen: PartData 384 (var35), Bag 448 (var36),
+  Pad 320 (var39), PartFootprint 240 (var26), Tile 340 (var40),
+  PlacePart 200 (var80), PlacePads 208 (var81)
+  SWITCH currentLevel:
+    Prototyp (0): padCount=20, placeCount=7, ruft initPads +
+      initBackgroundTiles (Footprint-Marker 48)
+    Level 1: padCount=10, placeCount=5; je Platz setPadDataDirect +
+      setBackgroundTile + setPartFootprintPosition (Marker 63);
+      var41 = padCount-1
+    Level 2: padCount=14, placeCount=7 (analog)
+    Level 3: padCount=14, placeCount=7 (analog)
 
 initParts
   Ruft auf: setPartData, setPartDataDirect (je Bauteil)
@@ -69,7 +111,8 @@ initBackgroundTiles
   Befüllt TileArray (var 40/340) mit Hintergrundkacheln
 
 packBags
-  Verteilt Bauteile zufällig auf Bags (BagArray, var 36)
+  Verteilt Bauteile zufällig auf Bags (BagArray, var 36, Basis 448,
+  56 Slots 0-55, Leer = 255)
   Wird einmal beim Start aufgerufen
 
 
@@ -77,7 +120,9 @@ packBags
 
 getPartData (V0: index)
   Liest PartDataArray[index] -> PartData (var 28)
-  Sonderfall: index=48 -> PartData = 0 (leerer Slot)
+  Sonderfall: index=48 -> PartData = 0 (leerer Slot), nur noch bei
+  currentLevel=0 — sonst würde das neue Bauteil 48 (R 470) als leer
+  angezeigt; in Level 1-3 immer der direkte Array-Read
 
 setPartData (V0: partNo, V1: type, V2: value, V3: factor, V4: unit, V5: mounting)
   Encodiert Bauteilparameter als Bitfeld -> schreibt in PartDataArray[partNo]
@@ -172,8 +217,27 @@ placePart (V0: placeNumber, V1: partNo)
   Platziert ein Bauteil auf der Platine und zeichnet es
 
 playerOnPlace (V0: placeNumber)
-  Ruft auf: placePart
-  Trigger-Handler: Spieler betritt einen Bauteilplatz -> placePart
+  Trigger-Handler: Spieler betritt einen Bauteilplatz
+  Verzweigung nach currentLevel: Prototyp -> placePart,
+  Level 1-3 -> placePartL
+
+placePartL (V0: placeNumber, V1: partNo) (neu)
+  Ruft auf: setPartFootprint, getPadData, setPadDataDirect, drawPad, drawPartL
+  Platziert ein Bauteil auf Platine 1-3:
+    PlacePartArray[placeNumber] = partNo
+    für beide Pads (PlacePadsArray[placeNumber*2+i], 255 = kein Pad):
+    Pad-Flag 'placed' setzen, Pad neu zeichnen; am Ende Inventar = 255
+
+removePartL (V0: placeNumber) (neu)
+  Ruft auf: getPartFootprint, getPadData, setPadDataDirect, drawPad,
+            setPartFootprint, drawPartL
+  Entfernt das Bauteil: Pads freigeben, Footprint/PlacePartArray auf 63,
+  Silhouette neu zeichnen
+
+drawPartL (V0: placeNumber) (neu)
+  Ruft auf: getPartFootprint, getPartData
+  Zeichnet das Bauteil je Typ/Orientierung (R/C/D/LED) — bei 63 die
+  Silhouette des Platzes
 
 GameLoop (V0: Variable A, actor0: staticPlayer)
   Ruft auf: getPadToSolder, getPadData, setPadDataDirect, drawPad
@@ -182,6 +246,8 @@ GameLoop (V0: Variable A, actor0: staticPlayer)
 getPadToSolder
   Ruft auf: getPadData
   Ermittelt den nächsten zu lötenden Pad
+  Erweiterung: Pad-Flag 14 ('soldered') wird übersprungen — gelötete
+  Pads können nicht neu gelötet werden (gilt auch für den Prototyp)
 
 
 Assets
@@ -214,6 +280,8 @@ Sprites:
 
 Hintergründe:
   pcb       - Platine (Hauptspiel)
+  pcb1-3    - Platine 1-3 (neue Level)
+  levelselect - Level-Auswahl (neu)
   storage   - Lagerregal
   box       - Bauteilbox-Ansicht
   bom       - Bill of Materials
@@ -227,22 +295,31 @@ Datenfluss (Überblick)
 
 Spielstart (logo):
   resetValues
-    -> initParts    : befüllt PartDataArray[0..48] mit Bauteil-Encodings
-    -> initPads     : befüllt PadArray[0..19] mit Pad-Daten der Platine
+    -> initLevel          : setzt Array-Basen, initialisiert das Level
+        currentLevel=0    : initPads + initBackgroundTiles (Marker 48)
+        currentLevel=1..3 : Pads/Plätze je Level (Marker 63)
     -> initBackgroundTiles : befüllt TileArray mit Hintergrundkacheln
-    -> packBags     : verteilt Bauteile zufällig auf BagArray[0..39]
+    -> packBags     : verteilt Bauteile zufällig auf BagArray[0..55]
 
-Bauteil aufnehmen (storage -> box -> pcb):
+Levelauswahl (title -> levelselect -> pcbN):
+  title: Start -> levelselect
+  levelselect: Eintrittsfeld -> currentLevel setzen, resetValues,
+    Wechsel zu pcb1/pcb2/pcb3
+
+Bauteil aufnehmen (storage -> box -> pcbN):
+  storage: ON INIT aktiviert nur die Boxen des aktuellen Levels (BOX_SETS)
   storage: selectedBox setzen -> PUSH_STATE -> box
   box: setText x4 (Overlay aufbauen)
     -> getPartFromBag -> BagArray[bagNo] -> PartNo
     -> getPartData    -> PartDataArray[PartNo] -> PartData
     -> writeType/writeValue -> Tiles im Overlay
   box: A drücken -> pickupPart -> Inventory = PartNo -> POP zurück zu storage
-  storage: zurück zur pcb-Szene
+  storage: Trigger (oben) -> zurück zur pcbN-Szene (je currentLevel)
 
-Bauteil platzieren (pcb):
+Bauteil platzieren (pcbN):
   Spieler läuft auf Trigger_Xn
     -> playerOnPlace(placeNumber)
-    -> placePart(placeNumber, Inventory)
+    -> currentLevel=0: placePart(placeNumber, Inventory)
        -> Footprint berechnen, Pads updaten, Tiles zeichnen
+    -> currentLevel=1..3: placePartL(placeNumber, Inventory)
+       -> PlacePartArray, Pads updaten, drawPartL
