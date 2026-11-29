@@ -1,0 +1,15 @@
+{
+  "_resourceType": "trigger",
+  "id": "2180f7bc-50dc-514e-a17c-126f534f9224",
+  "_index": 11,
+  "symbol": "trigger_133",
+  "prefabId": "",
+  "name": "",
+  "x": 18,
+  "y": 1,
+  "width": 1,
+  "height": 1,
+  "prefabScriptOverrides": {},
+  "script": [],
+  "leaveScript": []
+}

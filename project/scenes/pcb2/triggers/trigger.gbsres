@@ -1,0 +1,54 @@
+{
+  "_resourceType": "trigger",
+  "id": "f3906a26-be65-5fbf-a64a-60517065c72a",
+  "_index": 0,
+  "symbol": "trigger_130",
+  "prefabId": "",
+  "name": "",
+  "x": 2,
+  "y": 16,
+  "width": 2,
+  "height": 1,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_IF_FLAGS_COMPARE",
+      "args": {
+        "variable": "34",
+        "flag": 0,
+        "__collapseElse": false,
+        "__collapse": true
+      },
+      "children": {
+        "true": [],
+        "false": [
+          {
+            "command": "EVENT_ACTOR_EMOTE",
+            "args": {
+              "actorId": "$self$",
+              "emoteId": "56423c9c-dca0-4f5b-ad92-28e9660d50f1",
+              "__collapse": true
+            },
+            "id": "8db54196-1144-5031-a9be-ab09007c3eac"
+          },
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": [
+                "Stückliste:\nR1 220   C1 220n",
+                "D1 1N4148  D2 LED",
+                "R2 330k  R3 1k",
+                "Q1 BC547B"
+              ],
+              "avatarId": "e5bfc939-f4ec-41d3-bff5-ca73bde15f14",
+              "__collapse": false
+            },
+            "id": "0347a838-02c5-5207-9aa2-f5af37fb0f3a"
+          }
+        ]
+      },
+      "id": "73721e11-1698-5f5c-9da8-030560c0b197"
+    }
+  ],
+  "leaveScript": []
+}

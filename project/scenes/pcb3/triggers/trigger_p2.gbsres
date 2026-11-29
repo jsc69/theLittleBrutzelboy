@@ -1,0 +1,27 @@
+{
+  "_resourceType": "trigger",
+  "id": "289c03c0-03f0-56fb-bbf5-2b1f667fea02",
+  "_index": 22,
+  "symbol": "trigger_157",
+  "prefabId": "",
+  "name": "Trigger_C1",
+  "x": 13,
+  "y": 4,
+  "width": 1,
+  "height": 2,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "2eecc448-a593-4196-870c-832df89f867e",
+        "$variable[V0]$": {
+          "type": "number",
+          "value": 2
+        }
+      },
+      "id": "4e0e0f7f-62e0-58b2-b4d7-2959a24cd1b3"
+    }
+  ],
+  "leaveScript": []
+}

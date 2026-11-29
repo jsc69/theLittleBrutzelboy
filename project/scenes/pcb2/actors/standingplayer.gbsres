@@ -1,0 +1,38 @@
+{
+  "_resourceType": "actor",
+  "id": "0dcfe1da-324b-502b-9c7f-c57324294b2e",
+  "_index": 3,
+  "symbol": "actor_38",
+  "prefabId": "",
+  "name": "standingPlayer",
+  "coordinateType": "tiles",
+  "x": 1,
+  "y": 1,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "9a6b1637-5847-4e30-a3d0-6616784f7352",
+  "paletteId": "",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [],
+  "startScript": [
+    {
+      "command": "EVENT_ACTOR_DEACTIVATE",
+      "args": {
+        "actorId": "$self$",
+        "__collapse": true
+      },
+      "id": "2b2be551-915c-5be9-9f02-2f0260447bc9"
+    }
+  ],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}
